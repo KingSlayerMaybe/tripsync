@@ -19,6 +19,64 @@
   </header>
 
   <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Plan your next trip with friends, all in one place</h1>
+          <p>Suggest places, vote on what to see, make a day by day plan and split the costs without the messy group chat.</p>
+          <a href="#login" class="btn btn-accent">Get started</a>
+          <a href="trips.html" class="btn btn-outline hero-btn-light">My Trips</a>
+        </div>
+
+        <div class="card login-box" id="login">
+          <form id="login-form">
+            <h2>Who's planning?</h2>
+            <p class="login-hint">Enter your name to start. No password needed.</p>
+            <div class="form-group">
+              <label for="name-input">Your name</label>
+              <input type="text" id="name-input" placeholder="e.g. Kartik" maxlength="30">
+              <p class="error-msg" id="login-error"></p>
+            </div>
+            <button type="submit" class="btn">Continue</button>
+          </form>
+
+          <div id="welcome-box" class="hidden">
+            <h2>Welcome back, <span id="welcome-name"></span></h2>
+            <p class="login-hint">You're logged in. Pick up where you left off.</p>
+            <a href="trips.html" class="btn">Go to my trips</a>
+            <button type="button" class="btn btn-outline" id="change-user-btn">Not you?</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">What you can do</h2>
+        <div class="features">
+          <div class="card feature-card">
+            <div class="feature-num">1</div>
+            <h3>Suggest and vote</h3>
+            <p>Everyone adds places they want to visit. Upvote or downvote, and the best ideas rise to the top.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-num">2</div>
+            <h3>Day-wise plan</h3>
+            <p>Put places into Day 1, Day 2 and so on, with a time for each, so everyone knows the plan.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-num">3</div>
+            <h3>See it on a map</h3>
+            <p>Every place shows up as a pin on the map, so you can see what is close to what.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="feature-num">4</div>
+            <h3>Split expenses</h3>
+            <p>Add who paid for what and TripSync works out who owes whom at the end of the trip.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
