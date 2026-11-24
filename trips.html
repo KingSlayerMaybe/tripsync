@@ -20,8 +20,49 @@
 
   <main class="container">
     <h1 class="page-title">My Trips</h1>
-    <div class="card empty-state">
-      <p>No trips yet. Creating trips is coming soon.</p>
+
+    <div class="trips-layout">
+      <section class="card new-trip">
+        <h2>New trip</h2>
+
+        <div id="login-needed" class="hidden">
+          <p class="login-hint">Tell us your name first, then you can create a trip.</p>
+          <a href="index.html#login" class="btn">Go to login</a>
+        </div>
+
+        <form id="trip-form">
+          <div class="form-group">
+            <label for="trip-name">Trip name</label>
+            <input type="text" id="trip-name" placeholder="e.g. Goa with college gang" maxlength="50">
+          </div>
+          <div class="form-group">
+            <label for="trip-destination">Destination</label>
+            <input type="text" id="trip-destination" placeholder="e.g. Goa" maxlength="50">
+          </div>
+          <div class="date-row">
+            <div class="form-group">
+              <label for="trip-start">Start date</label>
+              <input type="date" id="trip-start">
+            </div>
+            <div class="form-group">
+              <label for="trip-end">End date</label>
+              <input type="date" id="trip-end">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="trip-members">Friends coming along</label>
+            <input type="text" id="trip-members" placeholder="e.g. Rahul, Priya, Aman">
+            <p class="form-hint">Separate names with commas. You are added automatically.</p>
+          </div>
+          <p class="error-msg" id="trip-error"></p>
+          <button type="submit" class="btn btn-accent">Create trip</button>
+        </form>
+      </section>
+
+      <section>
+        <h2 class="list-title">All trips (<span id="trip-count">0</span>)</h2>
+        <div id="trip-list" class="trip-list"></div>
+      </section>
     </div>
   </main>
 
@@ -29,6 +70,8 @@
     <p>TripSync - made for my Full Stack Lab project</p>
   </footer>
   <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
   <script src="js/user.js"></script>
+  <script src="js/trips.js"></script>
 </body>
 </html>
