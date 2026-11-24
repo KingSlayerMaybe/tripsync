@@ -90,5 +90,49 @@ function setupLoginForm() {
   showRightBox();
 }
 
+// the "You are" dropdown on trip.html, so one person can demo as different friends.
+// afterChange is a function to run after switching, so the page can redraw itself
+function setupUserSelect(members, afterChange) {
+  const select = document.getElementById("user-select");
+  if (!select) {
+    return;
+  }
+  select.innerHTML = "";
+
+  const userName = getCurrentUser();
+
+  // if you aren't one of the members yet, ask you to pick a name
+  if (!members.includes(userName)) {
+    const pick = document.createElement("option");
+    pick.value = "";
+    pick.textContent = "Pick your name";
+    select.appendChild(pick);
+  }
+
+  members.forEach(function (member) {
+    const option = document.createElement("option");
+    option.value = member;
+    option.textContent = member;
+    select.appendChild(option);
+  });
+
+  if (members.includes(userName)) {
+    select.value = userName;
+  } else {
+    select.value = "";
+  }
+
+  select.onchange = function () {
+    if (select.value === "") {
+      return;
+    }
+    setCurrentUser(select.value);
+    showNavUser();
+    // rebuild the dropdown so the "Pick your name" option goes away
+    setupUserSelect(members, afterChange);
+    afterChange();
+  };
+}
+
 showNavUser();
 setupLoginForm();

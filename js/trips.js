@@ -181,7 +181,26 @@ function setupTripPage() {
   const days = countDays(currentTrip.startDate, currentTrip.endDate);
   document.getElementById("trip-dates").textContent = formatDate(currentTrip.startDate) + " - " + formatDate(currentTrip.endDate) + " (" + days + (days === 1 ? " day)" : " days)");
 
+  showMembers();
+  setupUserSelect(currentTrip.members, showMembers);
   setupTabs();
+}
+
+function showMembers() {
+  const list = document.getElementById("member-list");
+  list.innerHTML = "";
+  const userName = getCurrentUser();
+
+  currentTrip.members.forEach(function (member) {
+    const li = document.createElement("li");
+    li.className = "member";
+    li.textContent = member;
+    if (member === userName) {
+      li.classList.add("me");
+      li.textContent = member + " (you)";
+    }
+    list.appendChild(li);
+  });
 }
 
 function setupTabs() {
