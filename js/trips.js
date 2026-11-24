@@ -1,4 +1,4 @@
-// trips.js - the My Trips page (create and list trips)
+// trips.js - the My Trips page (create, list and delete trips)
 
 function setupTripForm() {
   const form = document.getElementById("trip-form");
@@ -132,6 +132,18 @@ function makeTripCard(trip) {
   openLink.href = "trip.html?id=" + encodeURIComponent(trip.id);
   openLink.textContent = "Open";
   actions.appendChild(openLink);
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.className = "btn btn-danger btn-small";
+  deleteBtn.textContent = "Delete";
+  deleteBtn.addEventListener("click", function () {
+    const sure = confirm("Delete \"" + trip.name + "\"? This can't be undone.");
+    if (sure) {
+      deleteTrip(trip.id);
+      showTrips();
+    }
+  });
+  actions.appendChild(deleteBtn);
 
   card.appendChild(title);
   card.appendChild(dest);
