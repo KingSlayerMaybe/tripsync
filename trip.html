@@ -19,9 +19,48 @@
   </header>
 
   <main class="container">
-    <h1 class="page-title">Trip details</h1>
-    <div class="card empty-state">
-      <p>This page will show a single trip. Go to <a href="trips.html">My Trips</a> to pick one.</p>
+    <div id="trip-not-found" class="card empty-state not-found hidden">
+      <h2>Trip not found</h2>
+      <p>This trip doesn't exist or was deleted.</p>
+      <a href="trips.html" class="btn">Back to my trips</a>
+    </div>
+
+    <div id="trip-page" class="hidden">
+      <section class="card trip-header">
+        <div>
+          <a href="trips.html" class="back-link">&larr; All trips</a>
+          <h1 id="trip-title"></h1>
+          <p class="trip-dest" id="trip-dest"></p>
+          <p class="trip-dates" id="trip-dates"></p>
+        </div>
+      </section>
+
+      <nav class="tabs">
+        <button type="button" class="tab-btn active" data-tab="places">Places</button>
+        <button type="button" class="tab-btn" data-tab="itinerary">Itinerary</button>
+        <button type="button" class="tab-btn" data-tab="map">Map</button>
+        <button type="button" class="tab-btn" data-tab="expenses">Expenses</button>
+      </nav>
+
+      <section id="tab-places" class="tab-panel card">
+        <h2>Places</h2>
+        <p class="empty-state">No places suggested yet.</p>
+      </section>
+
+      <section id="tab-itinerary" class="tab-panel card hidden">
+        <h2>Itinerary</h2>
+        <p class="empty-state">The day by day plan will show up here.</p>
+      </section>
+
+      <section id="tab-map" class="tab-panel card hidden">
+        <h2>Map</h2>
+        <p class="empty-state">The map will show up here.</p>
+      </section>
+
+      <section id="tab-expenses" class="tab-panel card hidden">
+        <h2>Expenses</h2>
+        <p class="empty-state">No expenses added yet.</p>
+      </section>
     </div>
   </main>
 
@@ -29,6 +68,8 @@
     <p>TripSync - made for my Full Stack Lab project</p>
   </footer>
   <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
   <script src="js/user.js"></script>
+  <script src="js/trips.js"></script>
 </body>
 </html>

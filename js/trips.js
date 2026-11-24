@@ -1,4 +1,5 @@
 // trips.js - the My Trips page (create, list and delete trips)
+// and the top part of trip.html (loading the trip, tabs, members)
 
 function setupTripForm() {
   const form = document.getElementById("trip-form");
@@ -153,5 +154,66 @@ function makeTripCard(trip) {
   return card;
 }
 
+// the trip that is open on trip.html. places.js, expenses.js etc. will use this later
+let currentTrip = null;
+
+function setupTripPage() {
+  const page = document.getElementById("trip-page");
+  if (!page) {
+    return;
+  }
+
+  // the url looks like trip.html?id=id_1732270000000_482
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  currentTrip = getTripById(id);
+
+  if (!currentTrip) {
+    document.getElementById("trip-not-found").classList.remove("hidden");
+    return;
+  }
+
+  page.classList.remove("hidden");
+  document.title = currentTrip.name + " - TripSync";
+  document.getElementById("trip-title").textContent = currentTrip.name;
+  document.getElementById("trip-dest").textContent = currentTrip.destination;
+
+  const days = countDays(currentTrip.startDate, currentTrip.endDate);
+  document.getElementById("trip-dates").textContent = formatDate(currentTrip.startDate) + " - " + formatDate(currentTrip.endDate) + " (" + days + (days === 1 ? " day)" : " days)");
+
+  setupTabs();
+}
+
+function setupTabs() {
+  const buttons = document.querySelectorAll(".tab-btn");
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      showTab(btn.dataset.tab);
+    });
+  });
+}
+
+// shows one tab panel and hides the rest
+function showTab(name) {
+  const buttons = document.querySelectorAll(".tab-btn");
+  buttons.forEach(function (btn) {
+    if (btn.dataset.tab === name) {
+      btn.classList.add("active");
+    } else {
+      btn.classList.remove("active");
+    }
+  });
+
+  const panels = document.querySelectorAll(".tab-panel");
+  panels.forEach(function (panel) {
+    if (panel.id === "tab-" + name) {
+      panel.classList.remove("hidden");
+    } else {
+      panel.classList.add("hidden");
+    }
+  });
+}
+
 setupTripForm();
 showTrips();
+setupTripPage();
