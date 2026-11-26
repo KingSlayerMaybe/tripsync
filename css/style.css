@@ -555,6 +555,46 @@ textarea:focus {
   font-size: 0.85rem;
 }
 
+.vote-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+
+.vote-btn {
+  width: 36px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.vote-btn:hover {
+  background: #f3f4f6;
+}
+
+.vote-btn.voted-up {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.vote-btn.voted-down {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: white;
+}
+
+.vote-score {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 2px 0;
+}
+
 footer {
   background: var(--text);
   color: #d1d5db;

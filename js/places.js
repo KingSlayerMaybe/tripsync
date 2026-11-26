@@ -90,5 +90,75 @@ function makePlaceCard(place) {
   info.appendChild(addedBy);
 
   card.appendChild(info);
+  card.appendChild(makeVoteBox(place));
   return card;
+}
+
+// the up arrow, the score and the down arrow on the right of each card
+function makeVoteBox(place) {
+  const box = document.createElement("div");
+  box.className = "vote-box";
+
+  const myVote = place.votes[getCurrentUser()];
+
+  const upBtn = document.createElement("button");
+  upBtn.className = "vote-btn";
+  upBtn.textContent = "▲";
+  upBtn.title = "Upvote";
+  if (myVote === 1) {
+    upBtn.classList.add("voted-up");
+  }
+  upBtn.addEventListener("click", function () {
+    vote(place, 1);
+  });
+
+  const score = document.createElement("span");
+  score.className = "vote-score";
+  score.textContent = getScore(place);
+
+  const downBtn = document.createElement("button");
+  downBtn.className = "vote-btn";
+  downBtn.textContent = "▼";
+  downBtn.title = "Downvote";
+  if (myVote === -1) {
+    downBtn.classList.add("voted-down");
+  }
+  downBtn.addEventListener("click", function () {
+    vote(place, -1);
+  });
+
+  box.appendChild(upBtn);
+  box.appendChild(score);
+  box.appendChild(downBtn);
+  return box;
+}
+
+// value is 1 for up, -1 for down
+function vote(place, value) {
+  const userName = getCurrentUser();
+  if (!currentTrip.members.includes(userName)) {
+    alert("Pick your name in the \"You are\" box first.");
+    return;
+  }
+
+  // votes looks like { "Kartik": 1, "Rahul": -1 }, so each person has only one vote
+  if (place.votes[userName] === value) {
+    // clicked the same button again, so take the vote back
+    delete place.votes[userName];
+  } else {
+    // new vote, or switching from up to down (or down to up)
+    place.votes[userName] = value;
+  }
+
+  saveTrip(currentTrip);
+  showPlaces();
+}
+
+// adds up all the 1s and -1s
+function getScore(place) {
+  let score = 0;
+  for (const name in place.votes) {
+    score = score + place.votes[name];
+  }
+  return score;
 }
