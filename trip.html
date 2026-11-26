@@ -53,7 +53,19 @@
 
       <section id="tab-places" class="tab-panel card">
         <h2>Places</h2>
-        <p class="empty-state">No places suggested yet.</p>
+        <form id="place-form" class="place-form">
+          <div class="form-group">
+            <label for="place-name">Place name</label>
+            <input type="text" id="place-name" placeholder="e.g. Baga Beach" maxlength="60">
+          </div>
+          <div class="form-group">
+            <label for="place-notes">Notes (optional)</label>
+            <input type="text" id="place-notes" placeholder="e.g. Best at sunset" maxlength="150">
+          </div>
+          <p class="error-msg" id="place-error"></p>
+          <button type="submit" class="btn btn-accent">Add place</button>
+        </form>
+        <div id="place-list" class="place-list"></div>
       </section>
 
       <section id="tab-itinerary" class="tab-panel card hidden">
@@ -79,6 +91,7 @@
   <script src="js/storage.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/user.js"></script>
+  <script src="js/places.js"></script>
   <script src="js/trips.js"></script>
 </body>
 </html>

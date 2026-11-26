@@ -511,6 +511,50 @@ textarea:focus {
   margin-bottom: 10px;
 }
 
+/* places tab */
+.place-form {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.place-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.place-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.place-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.place-info h3 {
+  font-size: 1.1rem;
+}
+
+.place-notes {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.place-by {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 footer {
   background: var(--text);
   color: #d1d5db;

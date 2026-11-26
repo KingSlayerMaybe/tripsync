@@ -182,8 +182,15 @@ function setupTripPage() {
   document.getElementById("trip-dates").textContent = formatDate(currentTrip.startDate) + " - " + formatDate(currentTrip.endDate) + " (" + days + (days === 1 ? " day)" : " days)");
 
   showMembers();
-  setupUserSelect(currentTrip.members, showMembers);
+  setupUserSelect(currentTrip.members, function () {
+    // after switching user, redraw the parts that depend on who you are
+    showMembers();
+    showPlaces();
+  });
   setupTabs();
+
+  setupPlaceForm();
+  showPlaces();
 }
 
 function showMembers() {
