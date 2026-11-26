@@ -1,4 +1,4 @@
-// places.js - the Places tab on trip.html (add places, show them)
+// places.js - the Places tab on trip.html (add, vote, sort, delete)
 // currentTrip comes from trips.js
 
 function setupPlaceForm() {
@@ -61,7 +61,13 @@ function showPlaces() {
     return;
   }
 
-  currentTrip.places.forEach(function (place) {
+  // highest score first. slice() makes a copy so the saved order doesn't change.
+  // if two places have the same score they stay in the order they were added
+  const sorted = currentTrip.places.slice().sort(function (a, b) {
+    return getScore(b) - getScore(a);
+  });
+
+  sorted.forEach(function (place) {
     list.appendChild(makePlaceCard(place));
   });
 }
@@ -88,6 +94,14 @@ function makePlaceCard(place) {
   addedBy.className = "place-by";
   addedBy.textContent = "Added by " + place.addedBy;
   info.appendChild(addedBy);
+
+  const deleteBtn = document.createElement("button");
+  deleteBtn.className = "link-btn";
+  deleteBtn.textContent = "Delete";
+  deleteBtn.addEventListener("click", function () {
+    deletePlace(place);
+  });
+  info.appendChild(deleteBtn);
 
   card.appendChild(info);
   card.appendChild(makeVoteBox(place));
@@ -150,6 +164,18 @@ function vote(place, value) {
     place.votes[userName] = value;
   }
 
+  saveTrip(currentTrip);
+  showPlaces();
+}
+
+function deletePlace(place) {
+  const sure = confirm("Delete \"" + place.name + "\"?");
+  if (!sure) {
+    return;
+  }
+  currentTrip.places = currentTrip.places.filter(function (p) {
+    return p.id !== place.id;
+  });
   saveTrip(currentTrip);
   showPlaces();
 }

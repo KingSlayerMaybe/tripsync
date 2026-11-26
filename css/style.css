@@ -555,6 +555,21 @@ textarea:focus {
   font-size: 0.85rem;
 }
 
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 4px;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
 .vote-box {
   display: flex;
   flex-direction: column;
