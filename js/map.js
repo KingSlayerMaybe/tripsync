@@ -3,6 +3,7 @@
 
 let map = null;
 let pinLayer = null;
+let pickedMarker = null;
 
 // runs every time the Map tab is opened
 function showMap() {
@@ -23,6 +24,12 @@ function showMap() {
     // a layer group holds all the pins so we can clear them in one go
     pinLayer = L.layerGroup().addTo(map);
     centerMap();
+
+    map.on("click", pickLocation);
+    document.getElementById("picked-btn").addEventListener("click", function () {
+      showTab("places");
+      document.getElementById("place-name").focus();
+    });
   }
 
   // leaflet measures the map box when it is made. tell it to measure again
@@ -63,6 +70,35 @@ function showPins() {
   if (noLocation > 0) {
     info.textContent += " Places without a location don't show up here.";
   }
+}
+
+// clicking the map puts that spot into the lat/lng boxes of the add place form
+function pickLocation(e) {
+  // 5 decimal places is about 1 metre, plenty for a trip
+  const lat = e.latlng.lat.toFixed(5);
+  const lng = e.latlng.lng.toFixed(5);
+
+  document.getElementById("place-lat").value = lat;
+  document.getElementById("place-lng").value = lng;
+
+  // a small orange circle shows where you clicked
+  if (pickedMarker === null) {
+    pickedMarker = L.circleMarker(e.latlng, { radius: 8, color: "#f97316" }).addTo(map);
+  } else {
+    pickedMarker.setLatLng(e.latlng);
+  }
+
+  document.getElementById("picked-text").textContent = "Picked " + lat + ", " + lng;
+  document.getElementById("picked-box").classList.remove("hidden");
+}
+
+// called from places.js after a place is added
+function clearPicked() {
+  if (pickedMarker !== null) {
+    map.removeLayer(pickedMarker);
+    pickedMarker = null;
+  }
+  document.getElementById("picked-box").classList.add("hidden");
 }
 
 // popup text is built with textContent so place names can't break the page

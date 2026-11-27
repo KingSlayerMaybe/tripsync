@@ -346,11 +346,13 @@ textarea:focus {
 
 /* min-width: 0 lets grid columns shrink on phones, otherwise the date inputs push the card off screen */
 .trips-layout > *,
-.date-row > * {
+.date-row > *,
+.latlng-row > * {
   min-width: 0;
 }
 
-.date-row {
+.date-row,
+.latlng-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
@@ -617,6 +619,22 @@ textarea:focus {
   margin-bottom: 10px;
 }
 
+.latlng-hint {
+  margin: -6px 0 10px;
+}
+
+.picked-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--primary-light);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
 .map-box {
   height: 420px;
   border-radius: var(--radius);
@@ -664,6 +682,10 @@ footer {
   .tab-btn {
     padding: 8px 12px;
     font-size: 0.9rem;
+  }
+
+  .map-box {
+    height: 320px;
   }
 
   .trip-header h1 {

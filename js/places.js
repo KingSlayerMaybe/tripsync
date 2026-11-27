@@ -28,11 +28,29 @@ function setupPlaceForm() {
       return;
     }
 
+    // location is optional, but if you give one you need both numbers
+    const latText = document.getElementById("place-lat").value.trim();
+    const lngText = document.getElementById("place-lng").value.trim();
+    let lat = null;
+    let lng = null;
+    if (latText !== "" || lngText !== "") {
+      if (latText === "" || lngText === "") {
+        errorMsg.textContent = "Fill in both latitude and longitude, or leave both empty.";
+        return;
+      }
+      lat = Number(latText);
+      lng = Number(lngText);
+      if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+        errorMsg.textContent = "That location isn't valid. Try clicking on the map instead.";
+        return;
+      }
+    }
+
     const place = {
       id: makeId(),
       name: name,
-      lat: null,
-      lng: null,
+      lat: lat,
+      lng: lng,
       notes: notes,
       addedBy: userName,
       votes: {},
@@ -46,6 +64,11 @@ function setupPlaceForm() {
     form.reset();
     errorMsg.textContent = "";
     showPlaces();
+
+    // the map only exists after the Map tab was opened once
+    if (map !== null) {
+      clearPicked();
+    }
   });
 }
 
@@ -93,6 +116,9 @@ function makePlaceCard(place) {
   const addedBy = document.createElement("p");
   addedBy.className = "place-by";
   addedBy.textContent = "Added by " + place.addedBy;
+  if (place.lat === null) {
+    addedBy.textContent += " - no location";
+  }
   info.appendChild(addedBy);
 
   const deleteBtn = document.createElement("button");
