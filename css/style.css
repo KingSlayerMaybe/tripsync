@@ -611,6 +611,12 @@ textarea:focus {
 }
 
 /* map tab */
+.map-info {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
 .map-box {
   height: 420px;
   border-radius: var(--radius);
