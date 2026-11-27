@@ -238,6 +238,11 @@ function showTab(name) {
       panel.classList.add("hidden");
     }
   });
+
+  // the map has to be drawn while its tab is visible, or it comes out the wrong size
+  if (name === "map") {
+    showMap();
+  }
 }
 
 setupTripForm();

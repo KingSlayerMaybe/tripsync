@@ -610,6 +610,15 @@ textarea:focus {
   margin: 2px 0;
 }
 
+/* map tab */
+.map-box {
+  height: 420px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  /* keeps the map below the sticky navbar when scrolling */
+  z-index: 0;
+}
+
 footer {
   background: var(--text);
   color: #d1d5db;

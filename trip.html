@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trip - TripSync</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -75,7 +77,8 @@
 
       <section id="tab-map" class="tab-panel card hidden">
         <h2>Map</h2>
-        <p class="empty-state">The map will show up here.</p>
+        <p class="error-msg" id="map-error"></p>
+        <div id="map" class="map-box"></div>
       </section>
 
       <section id="tab-expenses" class="tab-panel card hidden">
@@ -88,10 +91,13 @@
   <footer>
     <p>TripSync - made for my Full Stack Lab project</p>
   </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="js/storage.js"></script>
   <script src="js/utils.js"></script>
   <script src="js/user.js"></script>
   <script src="js/places.js"></script>
+  <script src="js/map.js"></script>
   <script src="js/trips.js"></script>
 </body>
 </html>
