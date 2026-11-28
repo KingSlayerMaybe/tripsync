@@ -612,6 +612,68 @@ textarea:focus {
   margin: 2px 0;
 }
 
+/* itinerary tab */
+.day-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.day-card {
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.day-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.day-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: normal;
+  margin-left: 8px;
+}
+
+.empty-day {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.day-plan {
+  list-style: none;
+}
+
+.day-plan li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.day-plan li:last-child {
+  border-bottom: none;
+}
+
+.plan-time {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.plan-name {
+  flex: 1;
+  min-width: 0;
+}
+
 /* map tab */
 .map-info {
   color: var(--muted);

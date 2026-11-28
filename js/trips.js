@@ -243,6 +243,10 @@ function showTab(name) {
   if (name === "map") {
     showMap();
   }
+  // places may have been added since last time, so redraw the plan
+  if (name === "itinerary") {
+    showItinerary();
+  }
 }
 
 setupTripForm();

@@ -15,6 +15,16 @@ function formatDate(dateStr) {
   return day + " " + month + " " + parts[0];
 }
 
+// the date of day number n of a trip, like "Sun, 20 Dec"
+function dayLabel(startDate, n) {
+  const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const date = new Date(startDate + "T00:00:00");
+  // setDate moves into the next month by itself, so 31 Dec + 1 becomes 1 Jan
+  date.setDate(date.getDate() + n - 1);
+  return weekdays[date.getDay()] + ", " + date.getDate() + " " + months[date.getMonth()];
+}
+
 // number of days in a trip, counting both the start and end day
 function countDays(startDate, endDate) {
   // adding T00:00:00 keeps it in local time so we don't get off-by-one errors
