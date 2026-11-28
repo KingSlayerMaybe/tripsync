@@ -17,7 +17,11 @@ function setupPlanForm() {
       return;
     }
     if (placeId === "") {
-      errorMsg.textContent = "There's no place to add. Suggest places in the Places tab first.";
+      if (currentTrip.places.length === 0) {
+        errorMsg.textContent = "There's no place to add. Suggest places in the Places tab first.";
+      } else {
+        errorMsg.textContent = "All places are already in the plan.";
+      }
       return;
     }
 
@@ -108,6 +112,7 @@ function makeDayCard(day) {
   const places = currentTrip.places.filter(function (p) {
     return p.day === day;
   });
+  places.sort(sortByTime);
 
   if (places.length === 0) {
     const empty = document.createElement("p");
@@ -134,11 +139,48 @@ function makeDayCard(day) {
     name.className = "plan-name";
     name.textContent = place.name;
 
+    const removeBtn = document.createElement("button");
+    removeBtn.className = "link-btn";
+    removeBtn.textContent = "Remove";
+    removeBtn.addEventListener("click", function () {
+      removeFromPlan(place);
+    });
+
     li.appendChild(time);
     li.appendChild(name);
+    li.appendChild(removeBtn);
     ul.appendChild(li);
   });
   card.appendChild(ul);
 
   return card;
+}
+
+// places with a time come first, earliest first. places with no time go at the end.
+// times are "09:30" style text, so comparing them as text gives the right order
+function sortByTime(a, b) {
+  if (a.time === "" && b.time === "") {
+    return 0;
+  }
+  if (a.time === "") {
+    return 1;
+  }
+  if (b.time === "") {
+    return -1;
+  }
+  if (a.time < b.time) {
+    return -1;
+  }
+  if (a.time > b.time) {
+    return 1;
+  }
+  return 0;
+}
+
+// takes the place off its day. it goes back into the Place dropdown
+function removeFromPlan(place) {
+  place.day = null;
+  place.time = "";
+  saveTrip(currentTrip);
+  showItinerary();
 }

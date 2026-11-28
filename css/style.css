@@ -684,6 +684,10 @@ textarea:focus {
   min-width: 0;
 }
 
+.day-plan .link-btn {
+  margin-top: 0;
+}
+
 /* map tab */
 .map-info {
   color: var(--muted);
