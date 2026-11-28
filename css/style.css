@@ -613,6 +613,16 @@ textarea:focus {
 }
 
 /* itinerary tab */
+.plan-row {
+  display: grid;
+  grid-template-columns: 2fr 2fr 1fr;
+  gap: 12px;
+}
+
+.plan-row > * {
+  min-width: 0;
+}
+
 .day-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -748,6 +758,11 @@ footer {
 
   .map-box {
     height: 320px;
+  }
+
+  .plan-row {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .trip-header h1 {

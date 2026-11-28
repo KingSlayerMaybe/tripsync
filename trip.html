@@ -83,6 +83,24 @@
 
       <section id="tab-itinerary" class="tab-panel card hidden">
         <h2>Itinerary</h2>
+        <form id="plan-form" class="place-form">
+          <div class="plan-row">
+            <div class="form-group">
+              <label for="plan-place">Place</label>
+              <select id="plan-place"></select>
+            </div>
+            <div class="form-group">
+              <label for="plan-day">Day</label>
+              <select id="plan-day"></select>
+            </div>
+            <div class="form-group">
+              <label for="plan-time">Time (optional)</label>
+              <input type="time" id="plan-time">
+            </div>
+          </div>
+          <p class="error-msg" id="plan-error"></p>
+          <button type="submit" class="btn btn-accent">Add to plan</button>
+        </form>
         <div id="day-list" class="day-list"></div>
       </section>
 
