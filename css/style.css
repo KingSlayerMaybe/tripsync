@@ -688,6 +688,84 @@ textarea:focus {
   margin-top: 0;
 }
 
+/* expenses tab */
+.expense-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+
+.expense-row > * {
+  min-width: 0;
+}
+
+.split-box {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px 12px;
+  margin-bottom: 14px;
+}
+
+.split-box legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+.split-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.split-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.split-item input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.expense-heading {
+  margin: 20px 0 10px;
+}
+
+.expense-total {
+  color: var(--muted);
+  font-weight: normal;
+  font-size: 0.95rem;
+}
+
+.expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.expense-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.expense-info {
+  min-width: 0;
+}
+
+.expense-amount {
+  font-weight: 700;
+  font-size: 1.1rem;
+  white-space: nowrap;
+}
+
 /* map tab */
 .map-info {
   color: var(--muted);
@@ -764,7 +842,8 @@ footer {
     height: 320px;
   }
 
-  .plan-row {
+  .plan-row,
+  .expense-row {
     grid-template-columns: 1fr;
     gap: 0;
   }

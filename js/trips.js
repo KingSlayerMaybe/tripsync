@@ -192,6 +192,8 @@ function setupTripPage() {
   setupPlaceForm();
   showPlaces();
   setupPlanForm();
+  setupExpenseForm();
+  showExpenses();
 }
 
 function showMembers() {

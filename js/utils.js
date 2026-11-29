@@ -15,6 +15,32 @@ function formatDate(dateStr) {
   return day + " " + month + " " + parts[0];
 }
 
+// today's date as "YYYY-MM-DD", the same format date inputs use
+function todayString() {
+  const now = new Date();
+  let month = String(now.getMonth() + 1);
+  let day = String(now.getDate());
+  if (month.length === 1) {
+    month = "0" + month;
+  }
+  if (day.length === 1) {
+    day = "0" + day;
+  }
+  return now.getFullYear() + "-" + month + "-" + day;
+}
+
+// money is saved in paise. 123450 paise -> "Rs 1,234.50"
+function formatMoney(paise) {
+  const rupees = Math.floor(paise / 100);
+  const rest = paise % 100;
+  let restText = String(rest);
+  if (rest < 10) {
+    restText = "0" + rest;
+  }
+  // en-IN adds commas the Indian way, like 1,00,000
+  return "Rs " + rupees.toLocaleString("en-IN") + "." + restText;
+}
+
 // the date of day number n of a trip, like "Sun, 20 Dec"
 function dayLabel(startDate, n) {
   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
