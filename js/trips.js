@@ -219,7 +219,7 @@ function makeTripCard(trip) {
   return card;
 }
 
-// the trip that is open on trip.html. places.js, expenses.js etc. will use this later
+// the trip that is open on trip.html. places.js, map.js, itinerary.js and expenses.js all use it
 let currentTrip = null;
 
 function setupTripPage() {
@@ -251,6 +251,7 @@ function setupTripPage() {
     // after switching user, redraw the parts that depend on who you are
     showMembers();
     showPlaces();
+    fillExpenseForm();
   });
   setupTabs();
 
