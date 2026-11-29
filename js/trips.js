@@ -70,6 +70,71 @@ function setupTripForm() {
   });
 }
 
+// makes a ready-made Goa trip so the app can be shown quickly
+function loadDemoTrip() {
+  // you are the first member. if your name clashes with a demo friend, use Aarav instead
+  let me = getCurrentUser();
+  if (!me || hasName(["Diya", "Kabir", "Meera"], me)) {
+    me = "Aarav";
+  }
+  setCurrentUser(me);
+
+  // the trip starts two weeks from today and is 4 days long
+  const start = new Date();
+  start.setDate(start.getDate() + 14);
+  const days = [];
+  for (let i = 0; i < 4; i++) {
+    const d = new Date(start);
+    d.setDate(start.getDate() + i);
+    days.push(dateString(d));
+  }
+
+  const votes1 = {};
+  votes1[me] = 1;
+  votes1["Diya"] = 1;
+  votes1["Kabir"] = 1;
+  const votes2 = {};
+  votes2[me] = 1;
+  votes2["Diya"] = 1;
+  votes2["Meera"] = 1;
+  votes2["Kabir"] = -1;
+  const votes3 = {};
+  votes3[me] = -1;
+  votes3["Meera"] = 1;
+
+  const places = [
+    { id: makeId() + "a", name: "Baga Beach", lat: 15.5553, lng: 73.7517, notes: "Sunset and beach shacks", addedBy: me, votes: votes1, day: 1, time: "17:00" },
+    { id: makeId() + "b", name: "Fort Aguada", lat: 15.4920, lng: 73.7737, notes: "Old Portuguese fort with a lighthouse", addedBy: "Diya", votes: votes2, day: 2, time: "09:30" },
+    { id: makeId() + "c", name: "Dudhsagar Falls", lat: 15.3144, lng: 74.3143, notes: "Full day trip, book a jeep", addedBy: "Kabir", votes: { "Kabir": 1, "Meera": 1 }, day: 3, time: "07:00" },
+    { id: makeId() + "d", name: "Basilica of Bom Jesus", lat: 15.5009, lng: 73.9116, notes: "", addedBy: me, votes: { "Diya": 1 }, day: 2, time: "15:00" },
+    { id: makeId() + "e", name: "Chapora Fort", lat: 15.6060, lng: 73.7366, notes: "Short climb, great view", addedBy: "Diya", votes: {}, day: 1, time: "10:00" },
+    { id: makeId() + "f", name: "Anjuna Flea Market", lat: 15.5736, lng: 73.7407, notes: "Only open on Wednesdays", addedBy: "Meera", votes: votes3, day: null, time: "" }
+  ];
+
+  const everyone = [me, "Diya", "Kabir", "Meera"];
+  const expenses = [
+    { id: makeId() + "g", title: "Hotel booking (3 nights)", amountPaise: 1200000, paidBy: me, splitAmong: everyone, date: days[0] },
+    { id: makeId() + "h", title: "Scooter rent", amountPaise: 180000, paidBy: "Kabir", splitAmong: everyone, date: days[0] },
+    { id: makeId() + "i", title: "Dinner at the shack", amountPaise: 245000, paidBy: "Diya", splitAmong: everyone, date: days[0] },
+    // Rs 1000 among 3 doesn't divide evenly, good for showing the split
+    { id: makeId() + "j", title: "Jeep to Dudhsagar", amountPaise: 100000, paidBy: "Meera", splitAmong: [me, "Kabir", "Meera"], date: days[2] },
+    { id: makeId() + "k", title: "Fort entry tickets", amountPaise: 15000, paidBy: me, splitAmong: [me, "Diya"], date: days[1] }
+  ];
+
+  const trip = {
+    id: makeId(),
+    name: "Goa trip (demo)",
+    destination: "Goa",
+    startDate: days[0],
+    endDate: days[3],
+    members: everyone,
+    places: places,
+    expenses: expenses
+  };
+  saveTrip(trip);
+  window.location.href = "trip.html?id=" + encodeURIComponent(trip.id);
+}
+
 // checks a list of names ignoring capital letters, so "rahul" and "Rahul" count as the same
 function hasName(list, name) {
   for (let i = 0; i < list.length; i++) {
@@ -250,6 +315,11 @@ function showTab(name) {
   if (name === "itinerary") {
     showItinerary();
   }
+}
+
+const demoBtn = document.getElementById("demo-btn");
+if (demoBtn) {
+  demoBtn.addEventListener("click", loadDemoTrip);
 }
 
 setupTripForm();

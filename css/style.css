@@ -351,6 +351,19 @@ textarea:focus {
   min-width: 0;
 }
 
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.list-head .list-title {
+  margin-bottom: 0;
+}
+
 .date-row,
 .latlng-row {
   display: grid;

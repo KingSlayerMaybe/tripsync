@@ -15,18 +15,21 @@ function formatDate(dateStr) {
   return day + " " + month + " " + parts[0];
 }
 
-// today's date as "YYYY-MM-DD", the same format date inputs use
-function todayString() {
-  const now = new Date();
-  let month = String(now.getMonth() + 1);
-  let day = String(now.getDate());
+// a date as "YYYY-MM-DD", the same format date inputs use
+function dateString(date) {
+  let month = String(date.getMonth() + 1);
+  let day = String(date.getDate());
   if (month.length === 1) {
     month = "0" + month;
   }
   if (day.length === 1) {
     day = "0" + day;
   }
-  return now.getFullYear() + "-" + month + "-" + day;
+  return date.getFullYear() + "-" + month + "-" + day;
+}
+
+function todayString() {
+  return dateString(new Date());
 }
 
 // money is saved in paise. 123450 paise -> "Rs 1,234.50"
