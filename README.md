@@ -1,70 +1,50 @@
 # TripSync
 
-TripSync is a group trip planner. I built it for my Full Stack Lab project because planning a trip with friends in a group chat always gets messy: nobody knows which places we agreed on, what the plan for each day is, or who paid for what.
+A group trip planner I made for my Full Stack Lab project.
+
+Whenever my friends and I plan a trip it happens in a group chat and it gets messy. Someone suggests a place, it gets lost in 200 messages, nobody knows what we're doing on which day, and at the end no one remembers who paid for what. So I tried to put all of that in one website.
 
 Live site: https://kingslayermaybe.github.io/tripsync/
 
-## Features
+## What it does
 
-- Log in with just your name (no password).
-- Create a trip with a name, destination, dates and the friends coming along. Delete trips you don't need.
-- Switch between friends with the "You are" dropdown, so one person can show how the app works for the whole group.
-- Places: anyone can suggest a place. Everyone gets one vote per place (up or down), and clicking again takes the vote back. The list is sorted by score.
-- Map: every place with a location shows up as a pin on a map. Click the map to fill in the location of a new place.
-- Itinerary: the trip dates are turned into Day 1, Day 2 and so on. Put a place on a day with a time and each day shows its plan in time order.
-- Expenses: add who paid and who it is split among. The app shows how much each person paid, what their share is, and whether they owe money or get money back.
-- "Load demo trip" button on the My Trips page fills in a full example trip to Goa.
+- You just enter your name to log in, no password
+- Make a trip with the destination, dates and your friends' names
+- Everyone can suggest places and vote them up or down. One vote per person, and if you click the same arrow again your vote is removed. Most voted places go on top.
+- The places show up on a map. You can also click on the map to pick the location when adding a place.
+- Itinerary tab makes Day 1, Day 2... from the trip dates and you can put places on a day with a time
+- Expenses - add who paid and who to split it with, and it shows how much each person owes or gets back
+- There's a "You are" dropdown so you can switch between friends (useful for showing how voting works with multiple people)
+- "Load demo trip" button on the My Trips page if you just want to see everything with some data already filled in
 
 ## Screenshots
 
-Home page
-
 ![Home page](assets/home.jpg)
 
-Places with voting
-
-![Places](assets/places.jpg)
-
-Map
+![Places and voting](assets/places.jpg)
 
 ![Map](assets/map.jpg)
 
-Itinerary
-
 ![Itinerary](assets/itinerary.jpg)
-
-Expenses and balances
 
 ![Expenses](assets/expenses.jpg)
 
-## How to run it
+## How to run
 
-There is nothing to install.
+Nothing to install. Just download the repo and open `index.html` in a browser. Or use the live link above.
 
-1. Download or clone this repo.
-2. Open `index.html` in Chrome, Edge or Firefox.
-3. Enter your name, go to My Trips and click "Load demo trip" to see everything with example data.
+The map needs internet since Leaflet and the map tiles load online, the rest works offline.
 
-You need internet for the map, because the map library and map pictures load from the web. Everything else works offline.
+## Tech used
 
-## How it is built
+HTML, CSS and plain JavaScript, no frameworks. Data is saved in localStorage so it stays in your browser (only `storage.js` touches localStorage, the other files call its functions). For the map I used Leaflet with OpenStreetMap, which doesn't need an API key.
 
-- Plain HTML, CSS and JavaScript. No frameworks and no build tools.
-- The data is saved in the browser's localStorage, so each browser has its own trips. Only `js/storage.js` reads or writes localStorage, every other file calls its functions.
-- The map uses Leaflet with OpenStreetMap tiles, loaded from a CDN. No API key is needed.
-- Money is stored in paise (whole numbers) so totals are always exact. When an amount doesn't split evenly, like Rs 100 among 3 people, the leftover paise go to the first people in the list (Rs 33.34, Rs 33.33, Rs 33.33).
+Money is saved in paise instead of rupees because adding decimals in JavaScript gives weird results like 0.1 + 0.2 = 0.30000000000000004. When an amount doesn't divide evenly, like Rs 100 between 3 people, the extra paisa goes to the first person so it comes out as 33.34 + 33.33 + 33.33.
 
 ## Files
 
 - `index.html` - home page and login
-- `trips.html` - list of trips and the new trip form
-- `trip.html` - one trip, with the Places, Itinerary, Map and Expenses tabs
-- `css/style.css` - all the styles
-- `js/storage.js` - saving and loading from localStorage
-- `js/user.js` - login, navbar and the "You are" dropdown
-- `js/trips.js` - creating, listing and deleting trips, the demo trip, and starting the trip page
-- `js/places.js` - places and voting
-- `js/map.js` - the Leaflet map
-- `js/itinerary.js` - the day by day plan
-- `js/expenses.js` - expenses and balances
-- `js/utils.js` - small helpers for ids, dates and money
+- `trips.html` - list of trips and the form to make one
+- `trip.html` - a single trip with the 4 tabs
+- `css/style.css`
+- `js/` - one file for each part (storage, user, trips, places, map, itinerary, expenses, utils)
