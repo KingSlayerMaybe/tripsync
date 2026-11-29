@@ -103,7 +103,88 @@ function fillExpenseForm() {
   document.getElementById("expense-date").value = todayString();
 }
 
+// splits one expense between the people in splitAmong.
+// if it doesn't divide evenly, the leftover paise go 1 each to the first few people.
+// e.g. Rs 100 among 3 = 10000 paise: 10000 / 3 = 3333 each with 1 paisa left over,
+// so the shares are 3334, 3333, 3333 which add up to exactly 10000
+function getShares(expense) {
+  const count = expense.splitAmong.length;
+  const each = Math.floor(expense.amountPaise / count);
+  let leftover = expense.amountPaise - each * count;
+
+  const shares = {};
+  expense.splitAmong.forEach(function (name) {
+    if (leftover > 0) {
+      shares[name] = each + 1;
+      leftover = leftover - 1;
+    } else {
+      shares[name] = each;
+    }
+  });
+  return shares;
+}
+
+// for every member: how much they paid and how much their share was
+function getBalances() {
+  const balances = {};
+  currentTrip.members.forEach(function (member) {
+    balances[member] = { paid: 0, share: 0 };
+  });
+
+  currentTrip.expenses.forEach(function (expense) {
+    balances[expense.paidBy].paid += expense.amountPaise;
+
+    const shares = getShares(expense);
+    for (const name in shares) {
+      balances[name].share += shares[name];
+    }
+  });
+  return balances;
+}
+
+function showBalances() {
+  const list = document.getElementById("balance-list");
+  list.innerHTML = "";
+  const balances = getBalances();
+
+  currentTrip.members.forEach(function (member) {
+    const paid = balances[member].paid;
+    const share = balances[member].share;
+    const balance = paid - share;
+
+    const row = document.createElement("div");
+    row.className = "balance-card";
+
+    const name = document.createElement("strong");
+    name.textContent = member;
+
+    const detail = document.createElement("span");
+    detail.className = "balance-detail";
+    detail.textContent = "paid " + formatMoney(paid) + ", share " + formatMoney(share);
+
+    // positive balance means the group owes you, negative means you owe the group
+    const result = document.createElement("span");
+    if (balance > 0) {
+      result.className = "balance-result gets-back";
+      result.textContent = "gets back " + formatMoney(balance);
+    } else if (balance < 0) {
+      result.className = "balance-result owes";
+      result.textContent = "owes " + formatMoney(-balance);
+    } else {
+      result.className = "balance-result";
+      result.textContent = "all settled";
+    }
+
+    row.appendChild(name);
+    row.appendChild(detail);
+    row.appendChild(result);
+    list.appendChild(row);
+  });
+}
+
 function showExpenses() {
+  showBalances();
+
   const list = document.getElementById("expense-list");
   list.innerHTML = "";
 

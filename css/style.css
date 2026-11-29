@@ -740,6 +740,40 @@ textarea:focus {
   font-size: 0.95rem;
 }
 
+.balance-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.balance-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+
+.balance-detail {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.balance-result {
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.balance-result.gets-back {
+  color: var(--primary);
+}
+
+.balance-result.owes {
+  color: var(--danger);
+}
+
 .expense-list {
   display: flex;
   flex-direction: column;
