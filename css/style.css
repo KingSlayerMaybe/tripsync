@@ -344,7 +344,7 @@ textarea:focus {
   margin-bottom: 14px;
 }
 
-/* min-width: 0 lets grid columns shrink on phones, otherwise the date inputs push the card off screen */
+/* lets the columns shrink on small screens */
 .trips-layout > *,
 .date-row > *,
 .latlng-row > * {
@@ -840,7 +840,7 @@ textarea:focus {
   height: 420px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  /* keeps the map below the sticky navbar when scrolling */
+  /* so map stays under navbar */
   z-index: 0;
 }
 

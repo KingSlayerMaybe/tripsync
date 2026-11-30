@@ -1,5 +1,4 @@
-// places.js - the Places tab on trip.html (add, vote, sort, delete)
-// currentTrip comes from trips.js
+// currentTrip is in trips.js
 
 function setupPlaceForm() {
   const form = document.getElementById("place-form");
@@ -28,7 +27,7 @@ function setupPlaceForm() {
       return;
     }
 
-    // location is optional, but if you give one you need both numbers
+    // lat and lng are optional but need both
     const latText = document.getElementById("place-lat").value.trim();
     const lngText = document.getElementById("place-lng").value.trim();
     let lat = null;
@@ -65,7 +64,7 @@ function setupPlaceForm() {
     errorMsg.textContent = "";
     showPlaces();
 
-    // the map only exists after the Map tab was opened once
+    // map is null until the map tab is opened
     if (map !== null) {
       clearPicked();
     }
@@ -84,8 +83,7 @@ function showPlaces() {
     return;
   }
 
-  // highest score first. slice() makes a copy so the saved order doesn't change.
-  // if two places have the same score they stay in the order they were added
+  // copy first so the saved order doesnt change
   const sorted = currentTrip.places.slice().sort(function (a, b) {
     return getScore(b) - getScore(a);
   });
@@ -134,7 +132,6 @@ function makePlaceCard(place) {
   return card;
 }
 
-// the up arrow, the score and the down arrow on the right of each card
 function makeVoteBox(place) {
   const box = document.createElement("div");
   box.className = "vote-box";
@@ -173,7 +170,7 @@ function makeVoteBox(place) {
   return box;
 }
 
-// value is 1 for up, -1 for down
+// value: 1 = up, -1 = down
 function vote(place, value) {
   const userName = getCurrentUser();
   if (!currentTrip.members.includes(userName)) {
@@ -181,12 +178,11 @@ function vote(place, value) {
     return;
   }
 
-  // votes looks like { "Kartik": 1, "Rahul": -1 }, so each person has only one vote
+  // one key per person so nobody can vote twice
   if (place.votes[userName] === value) {
-    // clicked the same button again, so take the vote back
+    // same button again = remove vote
     delete place.votes[userName];
   } else {
-    // new vote, or switching from up to down (or down to up)
     place.votes[userName] = value;
   }
 
@@ -206,7 +202,6 @@ function deletePlace(place) {
   showPlaces();
 }
 
-// adds up all the 1s and -1s
 function getScore(place) {
   let score = 0;
   for (const name in place.votes) {

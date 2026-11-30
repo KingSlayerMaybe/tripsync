@@ -1,6 +1,4 @@
-// expenses.js - the Expenses tab
-// all money is saved in paise (Rs 1 = 100 paise). paise are whole numbers, so adding
-// them up is always exact. with rupees like 0.1 + 0.2 javascript gives 0.30000000000000004
+// money is stored in paise (whole numbers) so totals dont get decimal errors
 
 function setupExpenseForm() {
   fillExpenseForm();
@@ -15,7 +13,6 @@ function setupExpenseForm() {
     const date = document.getElementById("expense-date").value;
     const paidBy = document.getElementById("expense-paid-by").value;
 
-    // everyone whose box is ticked
     const splitAmong = [];
     const boxes = document.querySelectorAll("#split-list input");
     boxes.forEach(function (box) {
@@ -28,7 +25,7 @@ function setupExpenseForm() {
       errorMsg.textContent = "Please say what the expense was for.";
       return;
     }
-    // Math.round fixes things like 19.99 * 100 = 1998.9999999999998
+    // round because 19.99 * 100 gives 1998.9999...
     const amountPaise = Math.round(Number(amountText) * 100);
     if (amountText === "" || amountPaise <= 0) {
       errorMsg.textContent = "Please enter an amount more than 0.";
@@ -66,7 +63,6 @@ function setupExpenseForm() {
   });
 }
 
-// fills Paid by, the Split among checkboxes and today's date
 function fillExpenseForm() {
   const paidBy = document.getElementById("expense-paid-by");
   paidBy.innerHTML = "";
@@ -103,10 +99,7 @@ function fillExpenseForm() {
   document.getElementById("expense-date").value = todayString();
 }
 
-// splits one expense between the people in splitAmong.
-// if it doesn't divide evenly, the leftover paise go 1 each to the first few people.
-// e.g. Rs 100 among 3 = 10000 paise: 10000 / 3 = 3333 each with 1 paisa left over,
-// so the shares are 3334, 3333, 3333 which add up to exactly 10000
+// split evenly, extra paise go to the first people. 100 rs / 3 = 33.34, 33.33, 33.33
 function getShares(expense) {
   const count = expense.splitAmong.length;
   const each = Math.floor(expense.amountPaise / count);
@@ -124,7 +117,6 @@ function getShares(expense) {
   return shares;
 }
 
-// for every member: how much they paid and how much their share was
 function getBalances() {
   const balances = {};
   currentTrip.members.forEach(function (member) {
@@ -162,7 +154,7 @@ function showBalances() {
     detail.className = "balance-detail";
     detail.textContent = "paid " + formatMoney(paid) + ", share " + formatMoney(share);
 
-    // positive balance means the group owes you, negative means you owe the group
+    // positive = gets money back, negative = owes
     const result = document.createElement("span");
     if (balance > 0) {
       result.className = "balance-result gets-back";
@@ -202,7 +194,6 @@ function showExpenses() {
     return;
   }
 
-  // newest first
   const newestFirst = currentTrip.expenses.slice().reverse();
   newestFirst.forEach(function (expense) {
     list.appendChild(makeExpenseCard(expense));

@@ -1,5 +1,4 @@
-// itinerary.js - the Itinerary tab (Day 1, Day 2... and which places go on each day)
-// a place is "planned" when place.day is a number, and not planned when it is null
+// place.day is null if the place isnt planned yet
 
 function setupPlanForm() {
   const form = document.getElementById("plan-form");
@@ -28,7 +27,7 @@ function setupPlanForm() {
     const place = currentTrip.places.find(function (p) {
       return p.id === placeId;
     });
-    // select values are always text, so turn the day into a number
+    // select value is a string
     place.day = Number(day);
     place.time = time;
     saveTrip(currentTrip);
@@ -39,12 +38,10 @@ function setupPlanForm() {
   });
 }
 
-// fills the Place and Day dropdowns of the form
 function fillPlanForm() {
   const placeSelect = document.getElementById("plan-place");
   placeSelect.innerHTML = "";
 
-  // only places that aren't on a day yet
   const notPlanned = currentTrip.places.filter(function (p) {
     return p.day === null;
   });
@@ -67,7 +64,7 @@ function fillPlanForm() {
     placeSelect.appendChild(option);
   });
 
-  // keep the same day picked after adding, so you can add a few places to one day quickly
+  // keep same day selected
   const daySelect = document.getElementById("plan-day");
   const oldDay = daySelect.value;
   daySelect.innerHTML = "";
@@ -84,7 +81,6 @@ function fillPlanForm() {
   }
 }
 
-// runs every time the Itinerary tab is opened
 function showItinerary() {
   fillPlanForm();
 
@@ -156,8 +152,7 @@ function makeDayCard(day) {
   return card;
 }
 
-// places with a time come first, earliest first. places with no time go at the end.
-// times are "09:30" style text, so comparing them as text gives the right order
+// no time goes last. "09:30" < "17:00" works as text
 function sortByTime(a, b) {
   if (a.time === "" && b.time === "") {
     return 0;
@@ -177,7 +172,6 @@ function sortByTime(a, b) {
   return 0;
 }
 
-// takes the place off its day. it goes back into the Place dropdown
 function removeFromPlan(place) {
   place.day = null;
   place.time = "";

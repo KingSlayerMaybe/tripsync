@@ -1,5 +1,3 @@
-// user.js - the simple "login" (just a name) and the user part of the navbar
-
 function showNavUser() {
   const box = document.getElementById("nav-user");
   if (!box) {
@@ -37,7 +35,6 @@ function showNavUser() {
   box.appendChild(logoutBtn);
 }
 
-// only runs on the home page, where the login form is
 function setupLoginForm() {
   const form = document.getElementById("login-form");
   if (!form) {
@@ -90,8 +87,7 @@ function setupLoginForm() {
   showRightBox();
 }
 
-// the "You are" dropdown on trip.html, so one person can demo as different friends.
-// afterChange is a function to run after switching, so the page can redraw itself
+// afterChange runs after switching user so the page can update
 function setupUserSelect(members, afterChange) {
   const select = document.getElementById("user-select");
   if (!select) {
@@ -101,7 +97,6 @@ function setupUserSelect(members, afterChange) {
 
   const userName = getCurrentUser();
 
-  // if you aren't one of the members yet, ask you to pick a name
   if (!members.includes(userName)) {
     const pick = document.createElement("option");
     pick.value = "";
@@ -128,7 +123,6 @@ function setupUserSelect(members, afterChange) {
     }
     setCurrentUser(select.value);
     showNavUser();
-    // rebuild the dropdown so the "Pick your name" option goes away
     setupUserSelect(members, afterChange);
     afterChange();
   };

@@ -1,5 +1,4 @@
-// storage.js - the only file that talks to localStorage.
-// Every other file uses these functions instead.
+// only this file uses localStorage
 
 const USER_KEY = "tripsync_user";
 const TRIPS_KEY = "tripsync_trips";
@@ -21,7 +20,7 @@ function getTrips() {
   if (!data) {
     return [];
   }
-  // if the saved data got corrupted somehow, start fresh instead of crashing
+  // in case the data is broken
   try {
     return JSON.parse(data);
   } catch (e) {
@@ -41,7 +40,7 @@ function getTripById(id) {
   return trip || null;
 }
 
-// adds a new trip, or replaces the old copy if a trip with the same id exists
+// add new or replace old
 function saveTrip(trip) {
   const trips = getTrips();
   const index = trips.findIndex(function (t) {

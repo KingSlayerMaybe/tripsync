@@ -1,13 +1,9 @@
-// trips.js - the My Trips page (create, list and delete trips)
-// and the top part of trip.html (loading the trip, tabs, members)
-
 function setupTripForm() {
   const form = document.getElementById("trip-form");
   if (!form) {
     return;
   }
 
-  // you need a name before you can make a trip
   if (!getCurrentUser()) {
     form.classList.add("hidden");
     document.getElementById("login-needed").classList.remove("hidden");
@@ -32,7 +28,7 @@ function setupTripForm() {
       errorMsg.textContent = "Please pick both a start and end date.";
       return;
     }
-    // dates are "YYYY-MM-DD" strings so comparing them as text works
+    // yyyy-mm-dd strings can be compared directly
     if (endDate < startDate) {
       errorMsg.textContent = "End date can't be before the start date.";
       return;
@@ -42,7 +38,6 @@ function setupTripForm() {
       return;
     }
 
-    // members are typed like "Rahul, Priya, Aman"
     const members = [getCurrentUser()];
     const typedNames = membersText.split(",");
     for (let i = 0; i < typedNames.length; i++) {
@@ -70,16 +65,15 @@ function setupTripForm() {
   });
 }
 
-// makes a ready-made Goa trip so the app can be shown quickly
+// demo data for showing the project
 function loadDemoTrip() {
-  // you are the first member. if your name clashes with a demo friend, use Aarav instead
+  // use aarav if no name or the name clashes
   let me = getCurrentUser();
   if (!me || hasName(["Diya", "Kabir", "Meera"], me)) {
     me = "Aarav";
   }
   setCurrentUser(me);
 
-  // the trip starts two weeks from today and is 4 days long
   const start = new Date();
   start.setDate(start.getDate() + 14);
   const days = [];
@@ -116,7 +110,6 @@ function loadDemoTrip() {
     { id: makeId() + "g", title: "Hotel booking (3 nights)", amountPaise: 1200000, paidBy: me, splitAmong: everyone, date: days[0] },
     { id: makeId() + "h", title: "Scooter rent", amountPaise: 180000, paidBy: "Kabir", splitAmong: everyone, date: days[0] },
     { id: makeId() + "i", title: "Dinner at the shack", amountPaise: 245000, paidBy: "Diya", splitAmong: everyone, date: days[0] },
-    // Rs 1000 among 3 doesn't divide evenly, good for showing the split
     { id: makeId() + "j", title: "Jeep to Dudhsagar", amountPaise: 100000, paidBy: "Meera", splitAmong: [me, "Kabir", "Meera"], date: days[2] },
     { id: makeId() + "k", title: "Fort entry tickets", amountPaise: 15000, paidBy: me, splitAmong: [me, "Diya"], date: days[1] }
   ];
@@ -135,7 +128,7 @@ function loadDemoTrip() {
   window.location.href = "trip.html?id=" + encodeURIComponent(trip.id);
 }
 
-// checks a list of names ignoring capital letters, so "rahul" and "Rahul" count as the same
+// ignores capitals
 function hasName(list, name) {
   for (let i = 0; i < list.length; i++) {
     if (list[i].toLowerCase() === name.toLowerCase()) {
@@ -163,7 +156,6 @@ function showTrips() {
     return;
   }
 
-  // newest trip on top
   const newestFirst = trips.slice().reverse();
   newestFirst.forEach(function (trip) {
     list.appendChild(makeTripCard(trip));
@@ -219,7 +211,7 @@ function makeTripCard(trip) {
   return card;
 }
 
-// the trip that is open on trip.html. places.js, map.js, itinerary.js and expenses.js all use it
+// used by places, map, itinerary and expenses too
 let currentTrip = null;
 
 function setupTripPage() {
@@ -228,7 +220,6 @@ function setupTripPage() {
     return;
   }
 
-  // the url looks like trip.html?id=id_1732270000000_482
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
   currentTrip = getTripById(id);
@@ -248,7 +239,6 @@ function setupTripPage() {
 
   showMembers();
   setupUserSelect(currentTrip.members, function () {
-    // after switching user, redraw the parts that depend on who you are
     showMembers();
     showPlaces();
     fillExpenseForm();
@@ -288,7 +278,6 @@ function setupTabs() {
   });
 }
 
-// shows one tab panel and hides the rest
 function showTab(name) {
   const buttons = document.querySelectorAll(".tab-btn");
   buttons.forEach(function (btn) {
@@ -308,11 +297,10 @@ function showTab(name) {
     }
   });
 
-  // the map has to be drawn while its tab is visible, or it comes out the wrong size
+  // map has to be made when its tab is visible
   if (name === "map") {
     showMap();
   }
-  // places may have been added since last time, so redraw the plan
   if (name === "itinerary") {
     showItinerary();
   }
