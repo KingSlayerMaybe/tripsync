@@ -1,5 +1,3 @@
-// money is stored in paise (whole numbers) so totals dont get decimal errors
-
 function setupExpenseForm() {
   fillExpenseForm();
   const form = document.getElementById("expense-form");
@@ -25,7 +23,6 @@ function setupExpenseForm() {
       errorMsg.textContent = "Please say what the expense was for.";
       return;
     }
-    // round because 19.99 * 100 gives 1998.9999...
     const amountPaise = Math.round(Number(amountText) * 100);
     if (amountText === "" || amountPaise <= 0) {
       errorMsg.textContent = "Please enter an amount more than 0.";
@@ -99,7 +96,6 @@ function fillExpenseForm() {
   document.getElementById("expense-date").value = todayString();
 }
 
-// split evenly, extra paise go to the first people. 100 rs / 3 = 33.34, 33.33, 33.33
 function getShares(expense) {
   const count = expense.splitAmong.length;
   const each = Math.floor(expense.amountPaise / count);
@@ -154,7 +150,6 @@ function showBalances() {
     detail.className = "balance-detail";
     detail.textContent = "paid " + formatMoney(paid) + ", share " + formatMoney(share);
 
-    // positive = gets money back, negative = owes
     const result = document.createElement("span");
     if (balance > 0) {
       result.className = "balance-result gets-back";

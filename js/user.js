@@ -87,7 +87,6 @@ function setupLoginForm() {
   showRightBox();
 }
 
-// afterChange runs after switching user so the page can update
 function setupUserSelect(members, afterChange) {
   const select = document.getElementById("user-select");
   if (!select) {

@@ -1,5 +1,3 @@
-// place.day is null if the place isnt planned yet
-
 function setupPlanForm() {
   const form = document.getElementById("plan-form");
 
@@ -27,7 +25,6 @@ function setupPlanForm() {
     const place = currentTrip.places.find(function (p) {
       return p.id === placeId;
     });
-    // select value is a string
     place.day = Number(day);
     place.time = time;
     saveTrip(currentTrip);
@@ -64,7 +61,6 @@ function fillPlanForm() {
     placeSelect.appendChild(option);
   });
 
-  // keep same day selected
   const daySelect = document.getElementById("plan-day");
   const oldDay = daySelect.value;
   daySelect.innerHTML = "";
@@ -152,7 +148,6 @@ function makeDayCard(day) {
   return card;
 }
 
-// no time goes last. "09:30" < "17:00" works as text
 function sortByTime(a, b) {
   if (a.time === "" && b.time === "") {
     return 0;

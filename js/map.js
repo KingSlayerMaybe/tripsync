@@ -1,11 +1,8 @@
-// L comes from the leaflet cdn in trip.html
-
 let map = null;
 let pinLayer = null;
 let pickedMarker = null;
 
 function showMap() {
-  // no internet = no leaflet
   if (typeof L === "undefined") {
     document.getElementById("map-error").textContent = "The map couldn't load. Check your internet connection and refresh the page.";
     return;
@@ -28,7 +25,6 @@ function showMap() {
     });
   }
 
-  // map was hidden so leaflet has the wrong size, this fixes it
   map.invalidateSize();
   showPins();
 }
@@ -83,7 +79,6 @@ function pickLocation(e) {
   document.getElementById("picked-box").classList.remove("hidden");
 }
 
-// used in places.js
 function clearPicked() {
   if (pickedMarker !== null) {
     map.removeLayer(pickedMarker);

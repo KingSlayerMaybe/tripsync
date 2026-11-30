@@ -28,7 +28,6 @@ function setupTripForm() {
       errorMsg.textContent = "Please pick both a start and end date.";
       return;
     }
-    // yyyy-mm-dd strings can be compared directly
     if (endDate < startDate) {
       errorMsg.textContent = "End date can't be before the start date.";
       return;
@@ -65,9 +64,7 @@ function setupTripForm() {
   });
 }
 
-// demo data for showing the project
 function loadDemoTrip() {
-  // use aarav if no name or the name clashes
   let me = getCurrentUser();
   if (!me || hasName(["Diya", "Kabir", "Meera"], me)) {
     me = "Aarav";
@@ -128,7 +125,6 @@ function loadDemoTrip() {
   window.location.href = "trip.html?id=" + encodeURIComponent(trip.id);
 }
 
-// ignores capitals
 function hasName(list, name) {
   for (let i = 0; i < list.length; i++) {
     if (list[i].toLowerCase() === name.toLowerCase()) {
@@ -211,7 +207,6 @@ function makeTripCard(trip) {
   return card;
 }
 
-// used by places, map, itinerary and expenses too
 let currentTrip = null;
 
 function setupTripPage() {
@@ -297,7 +292,6 @@ function showTab(name) {
     }
   });
 
-  // map has to be made when its tab is visible
   if (name === "map") {
     showMap();
   }

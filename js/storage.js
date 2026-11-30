@@ -1,5 +1,3 @@
-// only this file uses localStorage
-
 const USER_KEY = "tripsync_user";
 const TRIPS_KEY = "tripsync_trips";
 
@@ -20,7 +18,6 @@ function getTrips() {
   if (!data) {
     return [];
   }
-  // in case the data is broken
   try {
     return JSON.parse(data);
   } catch (e) {
@@ -40,7 +37,6 @@ function getTripById(id) {
   return trip || null;
 }
 
-// add new or replace old
 function saveTrip(trip) {
   const trips = getTrips();
   const index = trips.findIndex(function (t) {

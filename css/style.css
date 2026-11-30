@@ -1,5 +1,3 @@
-/* TripSync styles */
-
 :root {
   --primary: #0f766e;
   --primary-dark: #115e59;
@@ -57,7 +55,6 @@ img {
   display: none !important;
 }
 
-/* navbar */
 .navbar {
   background: var(--card-bg);
   border-bottom: 1px solid var(--border);
@@ -117,7 +114,6 @@ img {
   font-weight: 600;
 }
 
-/* buttons */
 .btn {
   display: inline-block;
   padding: 10px 20px;
@@ -166,7 +162,6 @@ img {
   background: #b91c1c;
 }
 
-/* cards */
 .card {
   background: var(--card-bg);
   border: 1px solid var(--border);
@@ -175,7 +170,6 @@ img {
   box-shadow: var(--shadow);
 }
 
-/* forms */
 .form-group {
   margin-bottom: 14px;
 }
@@ -214,7 +208,6 @@ textarea:focus {
   margin-top: 6px;
 }
 
-/* general page sections */
 .page-title {
   margin: 30px 0 20px;
 }
@@ -235,7 +228,6 @@ textarea:focus {
   padding: 40px 20px;
 }
 
-/* home page */
 .hero {
   background: linear-gradient(135deg, var(--primary) 0%, #0e7490 100%);
   color: white;
@@ -330,7 +322,6 @@ textarea:focus {
   margin-bottom: 12px;
 }
 
-/* trips page */
 .trips-layout {
   display: grid;
   grid-template-columns: 1fr 2fr;
@@ -344,7 +335,6 @@ textarea:focus {
   margin-bottom: 14px;
 }
 
-/* lets the columns shrink on small screens */
 .trips-layout > *,
 .date-row > *,
 .latlng-row > * {
@@ -411,7 +401,6 @@ textarea:focus {
   padding-top: 14px;
 }
 
-/* trip page */
 .not-found {
   margin-top: 40px;
 }
@@ -526,7 +515,6 @@ textarea:focus {
   margin-bottom: 10px;
 }
 
-/* places tab */
 .place-form {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -625,7 +613,6 @@ textarea:focus {
   margin: 2px 0;
 }
 
-/* itinerary tab */
 .plan-row {
   display: grid;
   grid-template-columns: 2fr 2fr 1fr;
@@ -701,7 +688,6 @@ textarea:focus {
   margin-top: 0;
 }
 
-/* expenses tab */
 .expense-row {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
@@ -813,7 +799,6 @@ textarea:focus {
   white-space: nowrap;
 }
 
-/* map tab */
 .map-info {
   color: var(--muted);
   font-size: 0.9rem;
@@ -840,7 +825,6 @@ textarea:focus {
   height: 420px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  /* so map stays under navbar */
   z-index: 0;
 }
 
@@ -898,7 +882,6 @@ footer {
   .trip-header h1 {
     font-size: 1.5rem;
   }
-
 
   .nav-inner {
     justify-content: center;

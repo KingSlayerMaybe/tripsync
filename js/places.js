@@ -1,5 +1,3 @@
-// currentTrip is in trips.js
-
 function setupPlaceForm() {
   const form = document.getElementById("place-form");
 
@@ -27,7 +25,6 @@ function setupPlaceForm() {
       return;
     }
 
-    // lat and lng are optional but need both
     const latText = document.getElementById("place-lat").value.trim();
     const lngText = document.getElementById("place-lng").value.trim();
     let lat = null;
@@ -64,7 +61,6 @@ function setupPlaceForm() {
     errorMsg.textContent = "";
     showPlaces();
 
-    // map is null until the map tab is opened
     if (map !== null) {
       clearPicked();
     }
@@ -83,7 +79,6 @@ function showPlaces() {
     return;
   }
 
-  // copy first so the saved order doesnt change
   const sorted = currentTrip.places.slice().sort(function (a, b) {
     return getScore(b) - getScore(a);
   });
@@ -170,7 +165,6 @@ function makeVoteBox(place) {
   return box;
 }
 
-// value: 1 = up, -1 = down
 function vote(place, value) {
   const userName = getCurrentUser();
   if (!currentTrip.members.includes(userName)) {
@@ -178,9 +172,7 @@ function vote(place, value) {
     return;
   }
 
-  // one key per person so nobody can vote twice
   if (place.votes[userName] === value) {
-    // same button again = remove vote
     delete place.votes[userName];
   } else {
     place.votes[userName] = value;
